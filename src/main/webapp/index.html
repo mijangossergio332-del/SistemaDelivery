@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dulce Placer. Disfruta nuestros postres, bebidas y especialidades. Realiza tus pedidos en línea.">
+    <meta name="theme-color" content="#d94f70">
+
+    <title>Dulce Placer | Tienda en línea</title>
+
+    <link rel="stylesheet" href="estilos.css?v=6">
+    <script src="menu.js?v=5" defer></script>
+</head>
+
+<body class="tienda-page">
+
+    <header class="encabezado">
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icono" aria-hidden="true">
+                    🧁
+                </span>
+
+                <div class="logo-texto">
+                    <h1>Dulce Placer</h1>
+                    <span>Pequeños momentos, grandes sabores</span>
+                </div>
+            </a>
+
+            <button type="button"
+                    id="btnMenuMovil"
+                    class="menu-movil"
+                    aria-label="Abrir menú"
+                    aria-controls="navegacion"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <nav id="navegacion" class="navegacion">
+
+                <a href="index.html">Inicio</a>
+
+                <a href="#catalogo">Menú</a>
+
+                <a href="pedidos?accion=misPedidos">
+                    Mis pedidos
+                </a>
+
+                <a href="seguimiento.jsp">
+                    Seguimiento
+                </a>
+
+                <div id="accesoInvitado" class="acceso-invitado">
+
+                    <a href="login" class="btn-login">
+                        Iniciar sesión
+                    </a>
+
+                    <a href="registro" class="btn-registro">
+                        Registrarse
+                    </a>
+
+                </div>
+
+                <div id="accesoUsuario"
+                     class="acceso-usuario"
+                     hidden>
+
+                    <span id="nombreUsuario">
+                        Mi cuenta
+                    </span>
+
+                    <button type="button" id="btnPerfil">
+                        Mi perfil
+                    </button>
+
+                    <form id="formCerrarSesion"
+                          method="POST"
+                          action="cerrar-sesion">
+
+                        <input type="hidden"
+                               name="_csrf"
+                               id="csrfCerrarSesion">
+
+                        <button type="submit"
+                                class="btn-cerrar-sesion">
+                            Cerrar sesión
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </nav>
+
+            <button type="button"
+                    id="btnCarrito"
+                    class="btn-carrito"
+                    aria-label="Abrir carrito de compras">
+
+                <span aria-hidden="true">🛒</span>
+
+                <span>Mi carrito</span>
+
+                <span id="contador" class="contador-carrito">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-contenido">
+
+                <span class="hero-etiqueta">
+                    Hecho para endulzar tu día
+                </span>
+
+                <h2>
+                    Cada momento merece un Dulce Placer
+                </h2>
+
+                <p>
+                    Descubre nuestros deliciosos postres,
+                    bebidas y especialidades. Personaliza
+                    tus favoritos y disfrútalos donde quieras.
+                </p>
+
+                <a href="#catalogo" class="btn-principal">
+                    Explorar menú
+                </a>
+
+            </div>
+
+            <div class="hero-decoracion" aria-hidden="true">
+
+                <span>🍓</span>
+                <span>🧁</span>
+                <span>🍫</span>
+                <span>🍰</span>
+
+            </div>
+
+        </section>
+
+        <section class="beneficios-tienda">
+
+            <article class="beneficio-tienda">
+
+                <span class="beneficio-icono" aria-hidden="true">
+                    🍰
+                </span>
+
+                <div>
+                    <h3>Productos frescos</h3>
+                    <p>Preparados con dedicación.</p>
+                </div>
+
+            </article>
+
+            <article class="beneficio-tienda">
+
+                <span class="beneficio-icono" aria-hidden="true">
+                    🍓
+                </span>
+
+                <div>
+                    <h3>Personaliza tu pedido</h3>
+                    <p>Elige tus complementos favoritos.</p>
+                </div>
+
+            </article>
+
+            <article class="beneficio-tienda">
+
+                <span class="beneficio-icono" aria-hidden="true">
+                    🚚
+                </span>
+
+                <div>
+                    <h3>Entrega a domicilio</h3>
+                    <p>Disfruta sin salir de casa.</p>
+                </div>
+
+            </article>
+
+            <article class="beneficio-tienda">
+
+                <span class="beneficio-icono" aria-hidden="true">
+                    📦
+                </span>
+
+                <div>
+                    <h3>Recoge tu pedido</h3>
+                    <p>En nuestro establecimiento.</p>
+                </div>
+
+            </article>
+
+        </section>
+
+        <section id="catalogo" class="catalogo">
+
+            <div class="titulo-seccion">
+
+                <span class="subtitulo-seccion">
+                    Encuentra tu favorito
+                </span>
+
+                <h2>Nuestro menú</h2>
+
+                <p>
+                    Descubre todas nuestras especialidades
+                    y crea tu combinación perfecta.
+                </p>
+
+            </div>
+
+            <div class="herramientas-catalogo">
+
+                <div class="buscador-container">
+
+                    <label for="buscador">
+                        Buscar productos
+                    </label>
+
+                    <div class="buscador">
+
+                        <span aria-hidden="true">🔍</span>
+
+                        <input type="search"
+                               id="buscador"
+                               placeholder="Busca tu postre favorito..."
+                               maxlength="120"
+                               autocomplete="off">
+
+                        <button type="button"
+                                id="btnLimpiarBusqueda"
+                                aria-label="Limpiar búsqueda"
+                                hidden>
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="ordenamiento-container">
+
+                    <label for="ordenProductos">
+                        Ordenar por
+                    </label>
+
+                    <select id="ordenProductos">
+
+                        <option value="predeterminado">
+                            Predeterminado
+                        </option>
+
+                        <option value="precioAsc">
+                            Menor precio
+                        </option>
+
+                        <option value="precioDesc">
+                            Mayor precio
+                        </option>
+
+                        <option value="nombreAsc">
+                            Nombre: A - Z
+                        </option>
+
+                        <option value="nombreDesc">
+                            Nombre: Z - A
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="categorias"
+                 class="categorias"
+                 aria-label="Categorías de productos">
+
+                <button type="button"
+                        class="categoria activa"
+                        data-categoria="Todos"
+                        aria-pressed="true">
+                    Todos
+                </button>
+
+            </div>
+
+            <div class="catalogo-informacion">
+
+                <p id="cantidadProductos" aria-live="polite">
+                    Consultando productos...
+                </p>
+
+                <button type="button"
+                        id="btnActualizarCatalogo"
+                        class="btn-actualizar">
+                    ↻ Actualizar
+                </button>
+
+            </div>
+
+            <div id="cargandoProductos"
+                 class="estado-catalogo"
+                 role="status">
+
+                <div class="spinner"></div>
+
+                <h3>Cargando nuestro menú</h3>
+
+                <p>
+                    Estamos consultando los productos disponibles.
+                </p>
+
+            </div>
+
+            <div id="errorProductos"
+                 class="estado-catalogo estado-error"
+                 role="alert"
+                 hidden>
+
+                <span aria-hidden="true">⚠️</span>
+
+                <h3>No fue posible cargar el menú</h3>
+
+                <p id="mensajeErrorProductos">
+                    Intenta nuevamente en unos momentos.
+                </p>
+
+                <button type="button"
+                        id="btnReintentar"
+                        class="btn-principal">
+                    Reintentar
+                </button>
+
+            </div>
+
+            <div id="sinProductos"
+                 class="estado-catalogo"
+                 hidden>
+
+                <span aria-hidden="true">🔍</span>
+
+                <h3>No encontramos productos</h3>
+
+                <p>
+                    Intenta con otra búsqueda o categoría.
+                </p>
+
+                <button type="button"
+                        id="btnVerTodos"
+                        class="btn-principal">
+                    Ver todos los productos
+                </button>
+
+            </div>
+
+            <div id="productos"
+                 class="productos-grid"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <section class="seccion-seguimiento">
+
+            <div>
+
+                <span class="subtitulo-seccion">
+                    Consulta tu compra
+                </span>
+
+                <h2>¿Ya realizaste un pedido?</h2>
+
+                <p>
+                    Consulta su estado y conoce cuándo
+                    estará listo para disfrutar.
+                </p>
+
+            </div>
+
+            <a href="seguimiento.jsp" class="btn-principal">
+                Rastrear mi pedido
+            </a>
+
+        </section>
+
+    </main>
+
+    <div id="overlay" class="overlay" hidden></div>
+
+    <aside id="carrito"
+           class="carrito-panel"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="tituloCarrito"
+           hidden>
+
+        <div class="carrito-header">
+
+            <div>
+
+                <h2 id="tituloCarrito">
+                    🛒 Mi carrito
+                </h2>
+
+                <p id="resumenCarrito">
+                    0 productos
+                </p>
+
+            </div>
+
+            <button type="button"
+                    id="btnCerrarCarrito"
+                    class="btn-cerrar"
+                    aria-label="Cerrar carrito">
+                ×
+            </button>
+
+        </div>
+
+        <div id="carritoVacio" class="carrito-vacio">
+
+            <span aria-hidden="true">🛒</span>
+
+            <h3>Tu carrito está vacío</h3>
+
+            <p>
+                Agrega tus productos favoritos
+                para comenzar tu pedido.
+            </p>
+
+            <button type="button"
+                    id="btnSeguirComprando"
+                    class="btn-principal">
+                Explorar menú
+            </button>
+
+        </div>
+
+        <div id="lista-carrito" class="lista-carrito">
+        </div>
+
+        <div id="carritoResumen"
+             class="carrito-resumen"
+             hidden>
+
+            <div class="resumen-fila">
+
+                <span>Subtotal</span>
+
+                <strong id="subtotalCarrito">
+                    $0.00
+                </strong>
+
+            </div>
+
+            <div class="resumen-fila">
+
+                <span>Envío</span>
+
+                <span id="envioCarrito">
+                    Por confirmar
+                </span>
+
+            </div>
+
+            <div class="resumen-fila resumen-total">
+
+                <span>Total estimado</span>
+
+                <strong id="total">
+                    $0.00
+                </strong>
+
+            </div>
+
+            <p class="nota-carrito">
+                El importe definitivo será calculado
+                por el servidor al registrar tu pedido.
+            </p>
+
+            <button type="button"
+                    id="btnConfirmarPedido"
+                    class="btn-principal btn-confirmar">
+                Continuar con mi pedido
+            </button>
+
+            <button type="button"
+                    id="btnVaciarCarrito"
+                    class="btn-secundario">
+                Vaciar carrito
+            </button>
+
+        </div>
+
+    </aside>
+
+    <dialog id="modalProducto" class="modal modal-producto">
+
+        <div class="modal-header">
+
+            <h2>Personaliza tu producto</h2>
+
+            <button type="button"
+                    id="btnCerrarProducto"
+                    class="btn-cerrar"
+                    aria-label="Cerrar producto">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div id="detalleProducto" class="detalle-producto">
+
+                <div class="producto-imagen-modal">
+
+                    <img id="imagenProducto" alt="" hidden>
+
+                    <span id="iconoProducto" aria-hidden="true">
+                        🧁
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <h3 id="nombreProducto"></h3>
+
+                    <p id="descripcionProducto"></p>
+
+                    <p id="presentacionProducto"></p>
+
+                    <strong id="precioProducto">
+                        $0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <form id="formProducto">
+
+                <input type="hidden" id="idProductoSeleccionado">
+
+                <section id="seccionToppings"
+                         class="opciones-producto"
+                         hidden>
+
+                    <h3>Toppings</h3>
+
+                    <p id="limiteToppings"></p>
+
+                    <div id="listaToppings"></div>
+
+                </section>
+
+                <section id="seccionSalsas"
+                         class="opciones-producto"
+                         hidden>
+
+                    <h3>Salsas</h3>
+
+                    <div id="listaSalsas"></div>
+
+                </section>
+
+                <section id="seccionJarabes"
+                         class="opciones-producto"
+                         hidden>
+
+                    <h3>Jarabes</h3>
+
+                    <div id="listaJarabes"></div>
+
+                </section>
+
+                <div class="form-field">
+
+                    <label for="observacionesProducto">
+                        Indicaciones adicionales
+                    </label>
+
+                    <textarea id="observacionesProducto"
+                              maxlength="300"
+                              rows="3"
+                              placeholder="Escribe alguna indicación especial..."></textarea>
+
+                </div>
+
+                <div class="cantidad-container">
+
+                    <label for="cantidadProducto">
+                        Cantidad
+                    </label>
+
+                    <div class="selector-cantidad">
+
+                        <button type="button"
+                                id="btnReducirCantidad"
+                                aria-label="Reducir cantidad">
+                            −
+                        </button>
+
+                        <input type="number"
+                               id="cantidadProducto"
+                               min="1"
+                               max="99"
+                               value="1"
+                               required>
+
+                        <button type="button"
+                                id="btnAumentarCantidad"
+                                aria-label="Aumentar cantidad">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="resumen-fila resumen-total">
+
+                    <span>Total del producto</span>
+
+                    <strong id="totalProducto">
+                        $0.00
+                    </strong>
+
+                </div>
+
+                <p id="errorProducto"
+                   class="mensaje-error"
+                   role="alert"
+                   hidden>
+                </p>
+
+                <button type="submit"
+                        id="btnAgregarProducto"
+                        class="btn-principal">
+                    Agregar al carrito
+                </button>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <dialog id="modalPedido" class="modal modal-pedido">
+
+        <div class="modal-header">
+
+            <h2>Finalizar pedido</h2>
+
+            <button type="button"
+                    id="btnCerrarPedido"
+                    class="btn-cerrar"
+                    aria-label="Cerrar pedido">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <form id="formPedido">
+
+                <section class="form-section">
+
+                    <h3>1. Tipo de entrega</h3>
+
+                    <div class="opciones-entrega">
+
+                        <label class="opcion-entrega">
+
+                            <input type="radio"
+                                   name="tipoEntrega"
+                                   value="Recoger"
+                                   checked>
+
+                            <span>
+                                📦 Recoger en establecimiento
+                            </span>
+
+                        </label>
+
+                        <label class="opcion-entrega">
+
+                            <input type="radio"
+                                   name="tipoEntrega"
+                                   value="Domicilio">
+
+                            <span>
+                                🚚 Entrega a domicilio
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <section class="form-section">
+
+                    <h3>2. Información de contacto</h3>
+
+                    <div class="form-field">
+
+                        <label for="telefonoPedido">
+                            Teléfono
+                        </label>
+
+                        <input type="tel"
+                               id="telefonoPedido"
+                               name="telefono"
+                               minlength="10"
+                               maxlength="10"
+                               pattern="[0-9]{10}"
+                               inputmode="numeric"
+                               autocomplete="tel-national"
+                               required>
+
+                    </div>
+
+                    <div id="datosDomicilio" hidden>
+
+                        <div class="form-field">
+
+                            <label for="direccionPedido">
+                                Dirección de entrega
+                            </label>
+
+                            <textarea id="direccionPedido"
+                                      name="direccion"
+                                      maxlength="250"
+                                      rows="3"
+                                      placeholder="Calle, número, colonia, ciudad y código postal"></textarea>
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="referenciasPedido">
+                                Referencias
+                            </label>
+
+                            <textarea id="referenciasPedido"
+                                      name="referencias"
+                                      maxlength="300"
+                                      rows="3"
+                                      placeholder="Indicaciones para localizar tu domicilio"></textarea>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="form-section">
+
+                    <h3>3. Método de pago</h3>
+
+                    <div class="opciones-pago">
+
+                        <label class="opcion-pago">
+
+                            <input type="radio"
+                                   name="metodoPago"
+                                   value="Efectivo"
+                                   checked>
+
+                            <span>💵 Efectivo</span>
+
+                        </label>
+
+                        <label class="opcion-pago">
+
+                            <input type="radio"
+                                   name="metodoPago"
+                                   value="Transferencia">
+
+                            <span>
+                                🏦 Transferencia bancaria
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <p class="nota-pago">
+                        Seleccionar un método de pago no
+                        significa que el pedido esté pagado.
+                        El pago deberá ser confirmado.
+                    </p>
+
+                </section>
+
+                <section class="form-section">
+
+                    <h3>4. Indicaciones adicionales</h3>
+
+                    <div class="form-field">
+
+                        <label for="observacionesPedido">
+                            Observaciones
+                        </label>
+
+                        <textarea id="observacionesPedido"
+                                  name="observaciones"
+                                  maxlength="500"
+                                  rows="3"
+                                  placeholder="¿Hay algo más que debamos saber?"></textarea>
+
+                    </div>
+
+                </section>
+
+                <section class="form-section">
+
+                    <h3>5. Resumen de tu pedido</h3>
+
+                    <div id="resumenProductosPedido"></div>
+
+                    <div class="resumen-fila">
+
+                        <span>Subtotal</span>
+
+                        <strong id="subtotalPedido">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+                    <div class="resumen-fila">
+
+                        <span>Costo de envío</span>
+
+                        <span id="costoEnvioPedido">
+                            $0.00
+                        </span>
+
+                    </div>
+
+                    <div class="resumen-fila resumen-total">
+
+                        <span>Total estimado</span>
+
+                        <strong id="totalPedido">
+                            $0.00
+                        </strong>
+
+                    </div>
+
+                </section>
+
+                <div id="errorPedido"
+                     class="mensaje-error"
+                     role="alert"
+                     hidden>
+                </div>
+
+                <div id="avisoSesion"
+                     class="aviso-sesion"
+                     hidden>
+
+                    <p>
+                        Debes iniciar sesión para
+                        registrar tu pedido.
+                    </p>
+
+                    <a href="login" class="btn-principal">
+                        Iniciar sesión
+                    </a>
+
+                    <a href="registro" class="btn-secundario">
+                        Crear cuenta
+                    </a>
+
+                </div>
+
+                <button type="submit"
+                        id="btnEnviarPedido"
+                        class="btn-principal">
+                    Realizar pedido
+                </button>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    <dialog id="modalConfirmacion"
+            class="modal modal-confirmacion">
+
+        <div class="modal-body">
+
+            <div class="confirmacion-icono" aria-hidden="true">
+                ✓
+            </div>
+
+            <h2>¡Pedido registrado!</h2>
+
+            <p>
+                Gracias por elegir Dulce Placer.
+            </p>
+
+            <div class="folio-pedido">
+
+                <span>Tu número de pedido</span>
+
+                <strong id="folioPedido"></strong>
+
+            </div>
+
+            <div class="resumen-fila">
+
+                <span>Estado del pedido</span>
+
+                <strong id="estadoPedido">
+                    Pendiente
+                </strong>
+
+            </div>
+
+            <div class="resumen-fila resumen-total">
+
+                <span>Total</span>
+
+                <strong id="importePedidoConfirmado">
+                    $0.00
+                </strong>
+
+            </div>
+
+            <a id="linkSeguimientoPedido"
+               href="seguimiento.jsp"
+               class="btn-principal">
+                Consultar mi pedido
+            </a>
+
+            <button type="button"
+                    id="btnCerrarConfirmacion"
+                    class="btn-secundario">
+                Seguir explorando
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <dialog id="modalPerfil" class="modal modal-perfil">
+
+        <div class="modal-header">
+
+            <h2>Mi cuenta</h2>
+
+            <button type="button"
+                    id="btnCerrarPerfil"
+                    class="btn-cerrar"
+                    aria-label="Cerrar perfil">
+                ×
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div id="datosPerfil"></div>
+
+            <a href="pedidos?accion=misPedidos"
+               class="btn-principal">
+                Consultar mis pedidos
+            </a>
+
+        </div>
+
+    </dialog>
+
+    <div id="notificacion"
+         class="notificacion"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <template id="plantillaProducto">
+
+        <article class="producto-card">
+
+            <div class="producto-imagen">
+
+                <img class="imagen-producto"
+                     alt=""
+                     loading="lazy"
+                     hidden>
+
+                <span class="icono-producto" aria-hidden="true">
+                    🧁
+                </span>
+
+                <span class="estado-producto"></span>
+
+            </div>
+
+            <div class="producto-contenido">
+
+                <span class="producto-categoria"></span>
+
+                <h3 class="producto-nombre"></h3>
+
+                <p class="producto-descripcion"></p>
+
+                <span class="producto-presentacion"></span>
+
+                <div class="producto-footer">
+
+                    <strong class="producto-precio"></strong>
+
+                    <button type="button" class="btn-agregar">
+                        Agregar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </template>
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <section class="footer-marca">
+
+                <h2>🧁 Dulce Placer</h2>
+
+                <p>
+                    Pequeños momentos, grandes sabores.
+                </p>
+
+                <p>
+                    Sistema de Gestión de Pedidos
+                    y Ventas en Línea.
+                </p>
+
+            </section>
+
+            <section class="footer-enlaces">
+
+                <h3>Enlaces rápidos</h3>
+
+                <a href="index.html">
+                    Inicio
+                </a>
+
+                <a href="#catalogo">
+                    Nuestro menú
+                </a>
+
+                <a href="pedidos?accion=misPedidos">
+                    Mis pedidos
+                </a>
+
+                <a href="seguimiento.jsp">
+                    Seguimiento
+                </a>
+
+            </section>
+
+            <section class="footer-enlaces">
+
+                <h3>Mi cuenta</h3>
+
+                <a href="login">
+                    Iniciar sesión
+                </a>
+
+                <a href="registro">
+                    Crear cuenta
+                </a>
+
+            </section>
+
+            <section class="footer-servicios">
+
+                <h3>Nuestros servicios</h3>
+
+                <p>Pedidos en línea</p>
+
+                <p>Entrega a domicilio</p>
+
+                <p>Recolección en establecimiento</p>
+
+                <p>Personalización de productos</p>
+
+            </section>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © Dulce Placer.
+                Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <noscript>
+
+        <div class="aviso-javascript">
+            Debes habilitar JavaScript para consultar
+            el menú y realizar pedidos en línea.
+        </div>
+
+    </noscript>
+
+</body>
+</html>
