@@ -6,29 +6,28 @@ import java.sql.SQLException;
 
 public class Conexion {
 
-    // DATOS DE CONEXION
-
     private static final String URL =
-            "jdbc:mysql://localhost:3306/dulce_placer"
-            + "?serverTimezone=America/Mexico_City"
-            + "&characterEncoding=UTF-8";
+            "jdbc:mysql://gateway01.us-east-1.prod.aws.tidbcloud.com:4000/dulce_placer"
+            + "?sslMode=VERIFY_IDENTITY"
+            + "&serverTimezone=America/Mexico_City"
+            + "&characterEncoding=UTF-8"
+            + "&connectTimeout=10000"
+            + "&socketTimeout=30000";
 
-    private static final String USUARIO = "dulce_app";
-
-    // METODO PARA CONECTAR CON MYSQL
+    private static final String USUARIO =
+            "3bTFjMyjaJBTU6T.root";
 
     public static Connection getConexion() throws SQLException {
 
-        String contrasena = System.getenv("DULCE_DB_PASSWORD");
+        String contrasena = System.getenv("DULCE_CLOUD_PASSWORD");
 
         if (contrasena == null || contrasena.isBlank()) {
             throw new SQLException(
-                    "No se ha configurado DULCE_DB_PASSWORD"
+                    "No se ha configurado DULCE_CLOUD_PASSWORD"
             );
         }
 
         try {
-
             Class.forName("com.mysql.cj.jdbc.Driver");
 
             return DriverManager.getConnection(
@@ -38,14 +37,11 @@ public class Conexion {
             );
 
         } catch (ClassNotFoundException e) {
-
             throw new SQLException(
                     "No se encontro el controlador de MySQL", e
             );
         }
     }
-
-    // METODO PARA PROBAR LA CONEXION
 
     public static void main(String[] args) {
 
@@ -55,7 +51,9 @@ public class Conexion {
             System.out.println("CONEXION EXITOSA");
             System.out.println("Sistema: Dulce Placer");
             System.out.println("Base de datos: dulce_placer");
-            System.out.println("MySQL conectado correctamente");
+            System.out.println("Servidor: TiDB Cloud");
+            System.out.println("Conexion segura mediante TLS");
+            System.out.println("Base de datos en la nube conectada");
             System.out.println("==============================");
 
         } catch (SQLException e) {
