@@ -1257,9 +1257,7 @@
 
                                             <h4>
 
-                                                Producto
-
-                                                <c:out value="${detalle.idProducto}"/>
+                                                <c:out value="${detalle.nombreProducto}" default="Producto no disponible"/>
 
                                             </h4>
 
@@ -1299,9 +1297,7 @@
 
                                                             <li>
 
-                                                                Opción
-
-                                                                <c:out value="${opcion.idOpcion}"/>
+                                                                <c:out value="${opcion.opcion.nombre}" default="Complemento no disponible"/>
 
                                                                 ×
 

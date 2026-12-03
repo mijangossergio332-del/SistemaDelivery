@@ -2697,6 +2697,7 @@
             const nombre = document.createElement("h4");
 
             nombre.textContent =
+                detalle.nombre ||
                 detalle.nombreProducto ||
                 detalle.producto?.nombre ||
                 "Producto " + detalle.idProducto;
